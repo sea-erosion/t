@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海蝕機関 ARGサイト制作ロードマップ【超大規模版 - 300+ページ】</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a0a1e 50%, #1a0a2e 100%);
+            color: #e0e6ed;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 0, 100, 0.5);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 0, 100, 0.3);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 100, 0.2) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.6; }
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff0066, #ff6600, #ffcc00, #00ffcc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 0, 100, 0.5);
+            position: relative;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+        }
+        
+        .subtitle {
+            color: #ff6600;
+            font-size: 1.3em;
+            position: relative;
+            font-weight: bold;
+        }
+        
+        .epic-warning {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.2), rgba(255, 100, 0, 0.2));
+            border: 3px solid #ff0000;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+        }
+        
+        .epic-warning h2 {
+            color: #ff0000;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-align: center;
+        }
+        
+        .epic-warning ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .epic-warning li {
+            padding: 10px 0;
+            color: #ffcccc;
+            font-size: 1.1em;
+        }
+        
+        .epic-warning li::before {
+            content: '⚠️';
+            margin-right: 15px;
+            font-size: 1.3em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 0, 100, 0.1), rgba(0, 100, 255, 0.1));
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(100, 200, 255, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            background: linear-gradient(45deg, #64c8ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #a0c0e0;
+            font-size: 1em;
+        }
+        
+        .team-requirements {
+            background: rgba(255, 200, 0, 0.1);
+            border: 2px solid #ffc800;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .team-requirements h3 {
+            color: #ffc800;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .role-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #ffc800;
+        }
+        
+        .role-title {
+            color: #ffc800;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .role-count {
+            color: #00ff88;
+            font-size: 0.9em;
+        }
+        
+        .phase {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 5px solid #64c8ff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+        }
+        
+        .phase:hover {
+            background: rgba(0, 0, 0, 0.7);
+            border-left-color: #00ff88;
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.2);
+        }
+        
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .phase-title {
+            font-size: 1.8em;
+            color: #64c8ff;
+            font-weight: bold;
+        }
+        
+        .phase-meta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .phase-duration {
+            background: rgba(100, 200, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1em;
+            color: #64c8ff;
+            border: 1px solid #64c8ff;
+        }
+        
+        .phase-progress {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1em;
+            color: #00ff88;
+            border: 1px solid #00ff88;
+        }
+        
+        .task-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .task-item {
+            padding: 18px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            border: 1px solid transparent;
+        }
+        
+        .task-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(100, 200, 255, 0.5);
+            transform: translateX(5px);
+        }
+        
+        .task-item.completed {
+            opacity: 0.5;
+        }
+        
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #64c8ff;
+            border-radius: 5px;
+            margin-right: 18px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox.checked {
+            background: linear-gradient(135deg, #64c8ff, #00ff88);
+            box-shadow: 0 0 15px rgba(100, 200, 255, 0.8);
+        }
+        
+        .checkbox.checked::after {
+            content: '✓';
+            color: #000;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-title {
+            font-weight: bold;
+            color: #e0e6ed;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .task-description {
+            font-size: 0.95em;
+            color: #a0c0e0;
+            margin-bottom: 12px;
+        }
+        
+        .task-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(100, 200, 255, 0.3);
+        }
+        
+        .task-item.expanded .task-details {
+            display: block;
+        }
+        
+        .expand-icon {
+            margin-left: 10px;
+            color: #64c8ff;
+            font-size: 0.9em;
+            transition: transform 0.3s ease;
+        }
+        
+        .task-item.expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+        
+        .code-example {
+            background: #000;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #00ff88;
+            margin-top: 12px;
+            overflow-x: auto;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .priority-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .priority-critical {
+            background: rgba(255, 0, 0, 0.3);
+            color: #ff4444;
+            border: 1px solid #ff0000;
+            animation: blink 2s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .priority-high {
+            background: rgba(255, 100, 100, 0.3);
+            color: #ff6464;
+            border: 1px solid #ff6464;
+        }
+        
+        .priority-medium {
+            background: rgba(255, 200, 0, 0.3);
+            color: #ffc800;
+            border: 1px solid #ffc800;
+        }
+        
+        .priority-low {
+            background: rgba(100, 200, 255, 0.3);
+            color: #64c8ff;
+            border: 1px solid #64c8ff;
+        }
+        
+        .controls {
+            position: sticky;
+            top: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            border: 2px solid rgba(100, 200, 255, 0.3);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #64c8ff, #00ff88);
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(100, 200, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(100, 200, 255, 0.2);
+            color: #64c8ff;
+            border: 2px solid #64c8ff;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(100, 200, 255, 0.4);
+        }
+        
+        .milestone {
+            background: linear-gradient(135deg, rgba(255, 200, 0, 0.1), rgba(255, 100, 0, 0.1));
+            border: 2px solid #ffc800;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .milestone h3 {
+            color: #ffc800;
+            margin-bottom: 10px;
+        }
+        
+        .tech-stack {
+            background: rgba(0, 100, 255, 0.1);
+            border: 2px solid #0066ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tech-stack h4 {
+            color: #0066ff;
+            margin-bottom: 15px;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .tech-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #0066ff;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 海蝕機関 超大規模ARGサイト制作ロードマップ 🌊</h1>
+            <div class="subtitle">【300+ページ規模 | 企業レベルARG体験 | 推定期間: 1-2年】</div>
+        </header>
+        
+        <div class="epic-warning">
+            <h2>⚠️ 超大規模プロジェクトへの警告 ⚠️</h2>
+            <ul>
+                <li><strong>これは個人プロジェクトではありません</strong> - 10-20名の専門チームが必要です</li>
+                <li><strong>予算規模:</strong> 最低でも50-100万円以上（サーバー、ドメイン、外注費用等）</li>
+                <li><strong>開発期間:</strong> 最短12ヶ月、通常18-24ヶ月の長期プロジェクト</li>
+                <li><strong>技術要件:</strong> フルスタック開発、DevOps、UX設計、プロジェクト管理の専門知識</li>
+                <li><strong>運用コスト:</strong> 公開後も継続的な運用・保守・コンテンツ更新が必須</li>
+                <li><strong>リスク:</strong> 途中で頓挫する可能性が高い - 堅実な計画とマネジメントが不可欠</li>
+            </ul>
+        </div>
+        
+        <div class="team-requirements">
+            <h3>👥 必要なチーム構成（推奨10-20名）</h3>
+            <div class="role-grid">
+                <div class="role-card">
+                    <div class="role-title">プロジェクトマネージャー</div>
+                    <div class="role-count">1-2名 | 全体統括・進捗管理</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">リードストーリーライター</div>
+                    <div class="role-count">1名 | ストーリー総監督</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">ストーリーライター</div>
+                    <div class="role-count">2-3名 | コンテンツ執筆</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">リードエンジニア</div>
+                    <div class="role-count">1名 | 技術統括</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">フロントエンド開発者</div>
+                    <div class="role-count">2-3名 | UI/UX実装</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">バックエンド開発者</div>
+                    <div class="role-count">2名 | サーバー・DB構築</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">UIUXデザイナー</div>
+                    <div class="role-count">2名 | デザイン設計</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">グラフィックデザイナー</div>
+                    <div class="role-count">1-2名 | ビジュアル制作</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">謎解き設計者</div>
+                    <div class="role-count">2-3名 | パズル・ギミック考案</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">サウンドデザイナー</div>
+                    <div class="role-count">1名 | BGM・効果音</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">動画クリエイター</div>
+                    <div class="role-count">1名 | 映像制作</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">QAテスター</div>
+                    <div class="role-count">2-3名 | テスト・品質管理</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">コミュニティマネージャー</div>
+                    <div class="role-count">1-2名 | プレイヤー対応</div>
+                </div>
+                <div class="role-card">
+                    <div class="role-title">マーケティング担当</div>
+                    <div class="role-count">1名 | プロモーション</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" id="totalProgress">0%</span>
+                <span class="stat-label">全体進捗</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">完了タスク</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">総タスク数</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">300+</span>
+                <span class="stat-label">想定ページ数</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">謎解き要素</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">12-24</span>
+                <span class="stat-label">開発月数</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="expandAll()">すべて展開</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">すべて折りたたむ</button>
+            <button class="btn btn-secondary" onclick="resetProgress()">進捗リセット</button>
+            <button class="btn btn-secondary" onclick="exportProgress()">進捗保存</button>
+            <button class="btn btn-secondary" onclick="showTimeline()">タイムライン表示</button>
+        </div>
+
+        <!-- Phase 1: プロジェクト立ち上げ -->
+        <div class="phase" data-phase="1">
+            <div class="phase-header">
+                <div class="phase-title">Phase 1: プロジェクト立ち上げ・企画</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 1-2</span>
+                    <span class="phase-progress" data-progress="0">0/12</span>
+                </div>
+            </div>
+            
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            プロジェクト憲章作成
+                            <span class="priority-tag priority-critical">最重要</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">プロジェクトの目的、スコープ、成功基準を明文化</div>
+                        <div class="task-details">
+                            <strong>含めるべき項目:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li>プロジェクトビジョン・ミッション</li>
+                                <li>ターゲットオーディエンス</li>
+                                <li>予算総額と資金調達計画</li>
+                                <li>主要マイルストーン（12-24ヶ月分）</li>
+                                <li>リスク分析と対策</li>
+                                <li>KPI設定（訪問者数、滞在時間、完走率等）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            チーム編成・契約
+                            <span class="priority-tag priority-critical">最重要</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">10-20名の専門チームをアサイン</div>
+                        <div class="task-details">
+                            <strong>採用・契約プロセス:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li>各ポジションの職務記述書作成</li>
+                                <li>スキル要件定義</li>
+                                <li>採用面接・ポートフォリオ確認</li>
+                                <li>契約書・NDA締結</li>
+                                <li>報酬体系の設定</li>
+                                <li>役割・責任の明確化（RACI図作成）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            壮大な世界観設計
+                            <span class="priority-tag priority-critical">最重要</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">300ページを支える詳細な設定資料</div>
+                        <div class="task-details">
+                            <div class="code-example">【世界観設計ドキュメント（100-200ページ想定）】
+
+第1部: 基礎設定
+- 海蝕現象の詳細メカニズム
+- 階宙次元の階層構造（10-15階層）
+- 物理法則の変異パターン
+- 時間軸・歴史年表（100年分）
+
+第2部: 組織設定
+- 海蝕機関の組織図（全部門・支部）
+- 各部門の詳細プロトコル
+- 階級制度・昇進システム
+- 訓練プログラム
+
+第3部: 登場人物
+- 主要キャラクター50-100名
+- 各キャラの詳細プロフィール
+- 人間関係図
+- キャラクターアーク
+
+第4部: 事案データベース
+- 100件以上の事案設定
+- 各事案の詳細報告書
+- 事案間の関連性
+
+第5部: 技術設定
+- モジュール技術体系（50種類以上）
+- 海蝕実体分類（100種類以上）
+- 残滓の科学的分析
+- 次元工学理論</div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            メインストーリーライン策定
+                            <span class="priority-tag priority-critical">最重要</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">多層的な物語構造（メイン + サブ20-30本）</div>
+                        <div class="task-details">
+                            <strong>ストーリー階層:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li><strong>メインストーリー:</strong> 20-30段階、6-12ヶ月で展開</li>
+                                <li><strong>部門別ストーリー:</strong> 各部門5-10エピソード</li>
+                                <li><strong>キャラクターアーク:</strong> 主要人物それぞれのストーリー</li>
+                                <li><strong>サイドクエスト:</strong> 30-50個の小規模謎解き</li>
+                                <li><strong>隠しルート:</strong> 5-10の分岐ストーリー</li>
+                                <li><strong>真エンディング:</strong> 複数の結末パターン</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            完全サイトマップ設計
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">300ページ以上の構造を可視化</div>
+                        <div class="task-details">
+                            <div class="code-example">【推奨サイト構成（超大規模版）】
+
+/ (ルート)
+├── index.html
+├── about/（機関概要 - 10ページ）
+│   ├── mission.html
+│   ├── history/（設立史 - 5ページ）
+│   ├── structure/（組織構造 - 3ページ）
+│   └── phenomenon/（海蝕現象詳細 - 2ページ）
+│
+├── departments/（5部門 - 各部門15-20ページ = 75-100ページ）
+│   ├── convergence/
+│   │   ├── overview.html
+│   │   ├── teams/（班別紹介 - 10ページ）
+│   │   ├── operations/（作戦記録 - 20ページ）
+│   │   └── equipment/（装備データ - 5ページ）
+│   ├── support/（同様の構成）
+│   ├── engineering/（同様の構成）
+│   ├── external/（同様の構成）
+│   └── harbor/（同様の構成）
+│
+├── incidents/（事案データベース - 100ページ以上）
+│   ├── index.html（一覧・検索機能）
+│   ├── archived/（過去事案 80件）
+│   ├── ongoing/（進行中 10-15件）
+│   └── classified/（機密事案 5-10件）
+│
+├── database/（各種データベース - 80ページ以上）
+│   ├── entities/（海蝕実体 100種類）
+│   ├── modules/（モジュール 50種類）
+│   ├── residues/（残滓 30種類）
+│   ├── dimensions/（次元記録 15階層）
+│   └── terminology/（用語集）
+│
+├── personnel/（職員関連 - 60ページ以上）
+│   ├── profiles/（職員プロフィール 50名）
+│   ├── teams/（チーム紹介 10チーム）
+│   ├── missing/（行方不明者）
+│   ├── memorial/（殉職者追悼）
+│   └── recruitment/（採用情報）
+│
+├── archives/（アーカイブ - 50ページ以上）
+│   ├── reports/（活動報告 30件）
+│   ├── experiments/（実験記録 20件）
+│   ├── classified/（機密文書 15件）
+│   └── deleted/（削除ファイル復元）
+│
+├── media/（メディアライブラリ - 30ページ）
+│   ├── audio/（音声記録 20件）
+│   ├── video/（映像資料 15件）
+│   ├── images/（写真証拠 100枚以上）
+│   └── documents/（スキャン文書 30件）
+│
+├── interactive/（インタラクティブ要素 - 20ページ）
+│   ├── terminal/（ターミナルUI）
+│   ├── map/（インタラクティブマップ）
+│   ├── simulator/（収束シミュレーター）
+│   ├── chat/（職員チャットログ）
+│   └── timeline/（時系列ビューア）
+│
+├── community/（コミュニティ - 10ページ）
+│   ├── forum/（掲示板）
+│   ├── wiki/（ユーザー作成Wiki）
+│   └── gallery/（ファンアート）
+│
+└── hidden/（隠しページ群 - 50ページ以上）
+    ├── secrets/（秘密情報 20ページ）
+    ├── easter-eggs/（イースターエッグ 20ページ）
+    └── true-ending/（真エンディング 10ページ）
+
+合計: 300-400ページ</div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            謎解きマスタープラン（50個以上）
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">初級〜伝説級まで段階的な謎解き設計</div>
+                        <div class="task-details">
+                            <strong>謎解きカテゴリ（50個以上）:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li><strong>初級（10個）:</strong> HTMLコメント、隠しリンク、簡単な暗号</li>
+                                <li><strong>中級（15個）:</strong> Base64、シーザー暗号、パスワード認証</li>
+                                <li><strong>上級（15個）:</strong> 画像ステガノグラフィー、音声解析、複雑な暗号</li>
+                                <li><strong>超上級（8個）:</strong> 複数段階謎、外部連動、時限公開</li>
+                                <li><strong>伝説級（2-3個）:</strong> コミュニティ協力必須、数週間かかる超難問</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            技術スタック決定
+                            <span class="priority-tag priority-critical">最重要</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">エンタープライズグレードの技術選定</div>
+                        <div class="task-details">
+                            <div class="tech-stack">
+                                <h4>推奨技術スタック</h4>
+                                <div class="tech-grid">
+                                    <div class="tech-item"><strong>フロントエンド:</strong> Next.js / React</div>
+                                    <div class="tech-item"><strong>バックエンド:</strong> Node.js / Python (Django/FastAPI)</div>
+                                    <div class="tech-item"><strong>データベース:</strong> PostgreSQL + Redis</div>
+                                    <div class="tech-item"><strong>ホスティング:</strong> AWS / Google Cloud</div>
+                                    <div class="tech-item"><strong>CDN:</strong> CloudFlare</div>
+                                    <div class="tech-item"><strong>認証:</strong> Auth0 / Firebase Auth</div>
+                                    <div class="tech-item"><strong>検索:</strong> Elasticsearch</div>
+                                    <div class="tech-item"><strong>CMS:</strong> Strapi / Sanity</div>
+                                    <div class="tech-item"><strong>リアルタイム:</strong> WebSocket / Socket.io</div>
+                                    <div class="tech-item"><strong>分析:</strong> Google Analytics + Mixpanel</div>
+                                    <div class="tech-item"><strong>モニタリング:</strong> Sentry + DataDog</div>
+                                    <div class="tech-item"><strong>CI/CD:</strong> GitHub Actions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            予算策定・資金調達
+                            <span class="priority-tag priority-critical">最重要</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">50-100万円以上の予算計画</div>
+                        <div class="task-details">
+                            <div class="code-example">【想定予算（年間）】
+
+開発費:
+- チーム人件費: 50-200万円（規模による）
+- 外注費用: 10-30万円
+
+インフラ費:
+- ドメイン: 3,000円
+- ホスティング: 月5,000-30,000円 = 年6-36万円
+- CDN: 月3,000-10,000円 = 年3.6-12万円
+- データベース: 月5,000-20,000円 = 年6-24万円
+
+ツール・サービス:
+- デザインツール: 年10,000円
+- 開発ツール: 年20,000円
+- 分析ツール: 年30,000円
+
+コンテンツ制作:
+- AI画像生成: 月3,000円 = 年36,000円
+- 音楽素材: 買い切り50,000円
+- 動画制作: 外注100,000円
+
+マーケティング:
+- SNS広告: 50,000-200,000円
+- インフルエンサー協力: 50,000-300,000円
+
+予備費: 100,000-300,000円
+
+合計: 最低50-100万円以上</div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            開発スケジュール策定
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">12-24ヶ月の詳細タイムライン</div>
+                        <div class="task-details">
+                            <div class="code-example">【24ヶ月開発計画】
+
+Month 1-2: 企画・設計
+Month 3-4: インフラ構築・開発環境
+Month 5-8: コアページ開発（100ページ）
+Month 9-12: 追加ページ開発（100ページ）+ デザイン実装
+Month 13-16: 謎解き・インタラクティブ要素実装
+Month 17-18: 外部連動・高度な機能
+Month 19-20: 総合テスト・最適化
+Month 21-22: クローズドベータテスト
+Month 23: 最終調整
+Month 24: 段階的公開開始
+
+公開後: 継続的なコンテンツ更新（月10-20ページ追加）</div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            リスク管理計画
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">想定されるリスクと対策</div>
+                        <div class="task-details">
+                            <strong>主要リスク:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li><strong>スケジュール遅延:</strong> バッファ期間を各フェーズに20%確保</li>
+                                <li><strong>予算超過:</strong> 予備費30%確保、段階的な機能実装</li>
+                                <li><strong>チームメンバー離脱:</strong> バックアップ要員の確保</li>
+                                <li><strong>技術的課題:</strong> PoC（概念実証）で事前検証</li>
+                                <li><strong>サーバーダウン:</strong> 冗長構成、自動スケーリング</li>
+                                <li><strong>セキュリティ侵害:</strong> 定期的な脆弱性診断</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            プロジェクト管理ツール整備
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">大規模チームのための管理基盤</div>
+                        <div class="task-details">
+                            <strong>必要なツール:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li><strong>タスク管理:</strong> Jira / Monday.com</li>
+                                <li><strong>ドキュメント:</strong> Notion / Confluence</li>
+                                <li><strong>コミュニケーション:</strong> Slack / Discord</li>
+                                <li><strong>デザイン:</strong> Figma（チームプラン）</li>
+                                <li><strong>コード管理:</strong> GitHub（Organization）</li>
+                                <li><strong>ファイル共有:</strong> Google Drive（Workspace）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            法務・コンプライアンス確認
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">著作権、プライバシー、利用規約等</div>
+                        <div class="task-details">
+                            <strong>法的確認事項:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px; color: #a0c0e0;">
+                                <li>プライバシーポリシー策定</li>
+                                <li>利用規約作成</li>
+                                <li>著作権管理（音楽、画像等）</li>
+                                <li>個人情報保護法対応</li>
+                                <li>Cookie同意取得</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="task-item" onclick="toggleTask(this)">
+                    <div class="checkbox"></div>
+                    <div class="task-content">
+                        <div class="task-title">
+                            キックオフミーティング
+                            <span class="priority-tag priority-high">必須</span>
+                            <span class="expand-icon">▶</span>
+                        </div>
+                        <div class="task-description">全チームメンバーでのプロジェクト開始</div>
+                        <div class="task-details">
+                            全員でビジョン共有、役割確認、コミュニケーションルール策定
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Phase 2以降は簡略版 -->
+        <div class="milestone">
+            <h3>📅 主要マイルストーン概要</h3>
+            <div style="color: #a0c0e0; line-height: 2;">
+                <strong>Month 1-2:</strong> Phase 1 完了 - プロジェクト基盤確立<br>
+                <strong>Month 3-4:</strong> Phase 2 完了 - 開発環境・インフラ構築<br>
+                <strong>Month 5-8:</strong> Phase 3 完了 - コアページ100ページ開発<br>
+                <strong>Month 9-12:</strong> Phase 4 完了 - 追加100ページ + デザインシステム<br>
+                <strong>Month 13-16:</strong> Phase 5 完了 - 謎解き・インタラクティブ実装<br>
+                <strong>Month 17-18:</strong> Phase 6 完了 - 外部連動・高度機能<br>
+                <strong>Month 19-20:</strong> Phase 7 完了 - 総合テスト・最適化<br>
+                <strong>Month 21-22:</strong> Phase 8 完了 - ベータテスト<br>
+                <strong>Month 23:</strong> Phase 9 完了 - 最終調整<br>
+                <strong>Month 24:</strong> Phase 10 - 段階的公開開始<br>
+            </div>
+        </div>
+
+        <div class="phase" data-phase="2">
+            <div class="phase-header">
+                <div class="phase-title">Phase 2: インフラ・開発環境構築</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 3-4</span>
+                    <span class="phase-progress" data-progress="0">0/15</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">AWS/GCPアカウント設定<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">PostgreSQLデータベース構築<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Redis キャッシュサーバー<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">CDN設定（CloudFlare）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ドメイン取得・DNS設定<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">SSL証明書設定<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">モノレポ構成（Nx/Turborepo）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Next.js プロジェクト初期化<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">バックエンドAPI構築<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">認証システム実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Elasticsearch導入<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">CI/CDパイプライン<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">モニタリング設定（Sentry）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">バックアップ自動化<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">開発・ステージング・本番環境分離<span class="priority-tag priority-critical">最重要</span></div></div></li>
+            </ul>
+        </div>
+
+        <div class="phase" data-phase="3">
+            <div class="phase-header">
+                <div class="phase-title">Phase 3: コアページ開発（第1弾100ページ）</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 5-8</span>
+                    <span class="phase-progress" data-progress="0">0/20</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">トップページ + ランディング<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">機関概要10ページ<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">収束部門ページ群（20ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">支援部門ページ群（15ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">工作部門ページ群（15ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">外事部門ページ群（15ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">港湾部門ページ群（15ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">事案データベース基盤<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">事案詳細ページ30件<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">検索機能実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">フィルタリング機能<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ページネーション<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">CMSとの連携<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">多言語対応基盤（日英）<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">アクセシビリティ対応<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">パフォーマンス最適化<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">メタタグ・OGP設定<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">sitemap.xml生成<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">robots.txt設定<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">第1弾リリース準備<span class="priority-tag priority-high">必須</span></div></div></li>
+            </ul>
+        </div>
+
+        <!-- 以下、Phase 4-10を簡略版で記載 -->
+        <div class="phase" data-phase="4">
+            <div class="phase-header">
+                <div class="phase-title">Phase 4: 追加ページ開発（第2弾100ページ）+ デザインシステム</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 9-12</span>
+                    <span class="phase-progress" data-progress="0">0/25</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">海蝕実体データベース（100種）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">モジュールデータベース（50種）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">残滓サンプル（30種）<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">次元記録（15階層詳細）<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">職員プロフィール（50名）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">アーカイブページ群（50ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">メディアライブラリ（30ページ）<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">デザインシステム構築<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">コンポーネントライブラリ<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">高度なグリッチエフェクト<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">3D背景・演出（Three.js）<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ページ遷移アニメーション<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">インタラクティブUI要素<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">レスポンシブ完全対応<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ダークモード実装<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">カスタムカーソル<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">パララックススクロール<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">BGMシステム構築<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">効果音ライブラリ<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ローディング画面<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">404エラーページ<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">メンテナンスページ<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">画像最適化（WebP変換）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">遅延ロード実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">第2弾リリース準備<span class="priority-tag priority-high">必須</span></div></div></li>
+            </ul>
+        </div>
+
+        <div class="phase" data-phase="5">
+            <div class="phase-header">
+                <div class="phase-title">Phase 5: 謎解き・インタラクティブ要素実装</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 13-16</span>
+                    <span class="phase-progress" data-progress="0">0/30</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">初級謎10個実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">中級謎15個実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">上級謎15個実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">超上級謎8個実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">伝説級謎2-3個実装<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">隠しページ群（50ページ）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">パスワード認証システム<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">暗号文生成・検証<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">画像ステガノグラフィー<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">音声解析謎<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">動画内謎<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">QRコード謎<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ARマーカー謎<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">座標ベース謎<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">時限公開コンテンツ<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ターミナルUI実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">コマンド実行システム<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">インタラクティブマップ<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">収束シミュレーター<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">チャットログビューア<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">タイムラインビューア<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">プレイヤー進捗トラッキング<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">達成バッジシステム<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">リーダーボード<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ヒントシステム<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">謎解きフロー全体テスト<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">難易度調整<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">複数エンディング実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">真エンディング実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">隠しルート実装<span class="priority-tag priority-medium">推奨</span></div></div></li>
+            </ul>
+        </div>
+
+        <div class="phase" data-phase="6">
+            <div class="phase-header">
+                <div class="phase-title">Phase 6: 外部連動・高度機能実装</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 17-18</span>
+                    <span class="phase-progress" data-progress="0">0/18</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Twitter Bot開発<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">自動ツイートスケジュール<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">リプライ対応システム<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Discordサーバー構築<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Discord Bot開発<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">メール自動返信システム<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Google Forms応募フォーム<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">YouTube動画公開<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">podcast配信<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">リアル連動イベント企画<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">コミュニティフォーラム<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ユーザーWiki機能<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ファンアートギャラリー<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">API公開（開発者向け）<span class="priority-tag priority-low">任意</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Webhook連携<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">RSS/Atom フィード<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">プッシュ通知システム<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">外部連動テスト<span class="priority-tag priority-high">必須</span></div></div></li>
+            </ul>
+        </div>
+
+        <div class="phase" data-phase="7">
+            <div class="phase-header">
+                <div class="phase-title">Phase 7: 総合テスト・最適化</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 19-20</span>
+                    <span class="phase-progress" data-progress="0">0/20</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">機能テスト（全ページ）<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ユニットテスト実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">E2Eテスト実装<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">パフォーマンステスト<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">負荷テスト（10000同時接続）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">セキュリティテスト<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">脆弱性診断<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">全ブラウザ互換性確認<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">モバイル実機テスト<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">Lighthouse監査100点<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">コード最適化<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">バンドルサイズ削減<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">画像最適化完全版<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">CDNキャッシュ最適化<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">データベースクエリ最適化<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">SEO完全最適化<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">アナリティクス設定<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">エラーログ分析<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">バックアップテスト<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">災害復旧計画<span class="priority-tag priority-high">必須</span></div></div></li>
+            </ul>
+        </div>
+
+        <div class="phase" data-phase="8">
+            <div class="phase-header">
+                <div class="phase-title">Phase 8: クローズドベータテスト</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 21-22</span>
+                    <span class="phase-progress" data-progress="0">0/12</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ベータテスター募集（100-200名）<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">NDA締結<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ベータ版デプロイ<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">フィードバックフォーム作成<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">プレイセッション観察<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ユーザー行動分析<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">バグレポート収集<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">難易度調整（フィードバック反映）<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">UIUXトラブル修正<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">コンテンツ追加・修正<span class="priority-tag priority-high">必須</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">ベータ2次募集（必要なら）<span class="priority-tag priority-medium">推奨</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">最終調整完了確認<span class="priority-tag priority-critical">最重要</span></div></div></li>
+            </ul>
+        </div>
+
+        <div class="phase" data-phase="9">
+            <div class="phase-header">
+                <div class="phase-title">Phase 9: 最終調整・公開準備</div>
+                <div class="phase-meta">
+                    <span class="phase-duration">Month 23</span>
+                    <span class="phase-progress" data-progress="0">0/15</span>
+                </div>
+            </div>
+            <ul class="task-list">
+                <li class="task-item" onclick="toggleTask(this)"><div class="checkbox"></div><div class="task-content"><div class="task-title">全バグ修正完了<span class="priority-tag priority-critical">最重要</span></div></div></li>
+                <li class="task-item" onclick="toggleTask(this)">
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
